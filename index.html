@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KGVM AI</title>
+</head>
+<body>
+    <h1>KGVM AI</h1>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KGVM AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #071426;
+  color: white;
+}
+header {
+  padding: 20px;
+  background: #102b49;
+  border-bottom: 2px solid #f28c28;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-size: 25px; font-weight: bold; color: #ff9b32; }
+main { max-width: 950px; margin: 35px auto; padding: 20px; }
+h1 { color: #ff9b32; }
+.modes { display: flex; gap: 12px; flex-wrap: wrap; }
+button {
+  background: #f28c28;
+  color: #071426;
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #ffb45c; }
+.mode {
+  background: #12365a;
+  color: white;
+}
+#chat {
+  margin-top: 25px;
+  padding: 20px;
+  min-height: 250px;
+  background: #10243c;
+  border-radius: 14px;
+}
+#messages { min-height: 170px; }
+.message { padding: 10px; margin: 8px 0;
+  background: #173b60; border-radius: 8px; }
+.input-area { display: flex; gap: 10px; }
+input {
+  flex: 1; min-width: 0; padding: 14px;
+  border-radius: 8px; border: 1px solid #32618b;
+  background: #071426; color: white;
+}
+#selected { color: #ffad52; margin-top: 15px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">KGVM AI</div>
+  <div>NEET + JEE</div>
+</header>
+<main>
+  <h1>Your Intelligent Study Partner</h1>
+  <p>Learn concepts, solve doubts and prepare smarter.</p>
+
+  <h3>Select your preparation mode</h3>
+  <div class="modes">
+    <button class="mode" onclick="setMode('NEET')">NEET MODE</button>
+    <button class="mode" onclick="setMode('JEE')">JEE MODE</button>
+  </div>
+
+  <p id="selected">Selected mode: General</p>
+
+  <section id="chat">
+    <h3>KGVM AI Tutor</h3>
+    <div id="messages">
+      <div class="message">Hello! Welcome to KGVM AI. What would you like to learn today?</div>
+    </div>
+    <div class="input-area">
+      <input id="question" placeholder="Ask your study question...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </section>
+</main>
+
+<script>
+let mode = "General";
+
+function setMode(value) {
+  mode = value;
+  document.getElementById("selected").textContent =
+    "Selected mode: " + mode;
+}
+
+function sendMessage() {
+  const input = document.getElementById("question");
+  const messages = document.getElementById("messages");
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  const item = document.createElement("div");
+  item.className = "message";
+  item.textContent = "You (" + mode + "): " + question;
+  messages.appendChild(item);
+
+  const reply = document.createElement("div");
+  reply.className = "message";
+  reply.textContent =
+    "Your question has been received. Connect the AI backend to generate an answer.";
+  messages.appendChild(reply);
+
+  input.value = "";
+}
+</script>
+</body>
+</html>
